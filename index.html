@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatIf - Interactive Decision Simulation Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar" class="topbar" hidden>
+    <span>Signed in as <strong id="signed-in-name"></strong></span>
+    <button id="admin-dashboard-button" class="secondary-button" type="button" hidden>Admin dashboard</button>
+    <button id="logout-button" type="button">Logout</button>
+  </header>
+  <main>
+    <section id="login" class="page" aria-labelledby="login-heading">
+      <div class="page-content">
+        <h1 id="login-heading">Welcome to WhatIf</h1>
+        <p class="page-intro">Sign in to explore your decision scenarios.</p>
+        <div class="login-options">
+          <div class="auth-card">
+            <h2>User login</h2>
+            <label for="user-login-username">Username</label>
+            <input id="user-login-username" type="text" autocomplete="username" maxlength="20">
+            <label for="user-login-password">Password</label>
+            <input id="user-login-password" type="password" autocomplete="current-password">
+            <p id="user-login-error" class="error-message" role="alert" aria-live="polite"></p>
+            <div class="button-row">
+              <button id="user-login-button" type="button">Login</button>
+              <button id="create-account-button" class="secondary-button" type="button">Create account</button>
+            </div>
+          </div>
+          <div class="auth-card">
+            <h2>Admin login</h2>
+            <label for="admin-username">Username</label>
+            <input id="admin-username" type="text" autocomplete="username">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" autocomplete="current-password">
+            <p id="admin-login-error" class="error-message" role="alert" aria-live="polite"></p>
+            <button id="admin-login-button" type="button">Admin login</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="signup" class="page" aria-labelledby="signup-heading" hidden>
+      <div class="page-content signup-content">
+        <div class="auth-card">
+          <h1 id="signup-heading">Create your account</h1>
+          <p class="page-intro">Choose a username and password to get started.</p>
+          <label for="signup-username">Username</label>
+          <input id="signup-username" type="text" autocomplete="username" maxlength="20">
+          <label for="signup-password">Password</label>
+          <input id="signup-password" type="password" autocomplete="new-password">
+          <label for="signup-confirm-password">Confirm password</label>
+          <input id="signup-confirm-password" type="password" autocomplete="new-password">
+          <p id="signup-error" class="error-message" role="alert" aria-live="polite"></p>
+          <div class="button-row">
+            <button id="signup-submit-button" type="button">Create my account</button>
+            <button id="back-to-login-button" class="secondary-button" type="button">Back to login</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="welcome" class="page" aria-labelledby="welcome-heading" hidden>
+      <div class="page-content welcome-content">
+        <p class="welcome-eyebrow">WELCOME TO</p>
+        <h1 id="welcome-heading">WhatIf</h1>
+        <p class="welcome-subtitle">Interactive Decision Simulation Platform</p>
+        <p class="welcome-tagline">Try your decisions before you make them.</p>
+        <div class="feature-cards">
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">01</span>
+            <h2>Create a scenario</h2>
+            <p>Describe a real-life situation you want to explore.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">02</span>
+            <h2>Define decisions</h2>
+            <p>Choose the options you could take in your scenario.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">03</span>
+            <h2>Add surprises</h2>
+            <p>See how unexpected events might change your plans.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">04</span>
+            <h2>Compare outcomes</h2>
+            <p>Explore where each decision could lead.</p>
+          </article>
+        </div>
+        <button id="welcome-next-button" class="welcome-next-button" type="button">Next</button>
+      </div>
+    </section>
+    <section id="scenario" class="page" aria-labelledby="scenario-heading" hidden>
+      <div class="page-content scenario-content">
+        <p class="welcome-eyebrow">STEP 1</p>
+        <h1 id="scenario-heading">Create your scenario</h1>
+        <p class="page-intro">Choose a starting point, then shape it to fit your situation.</p>
+
+        <div class="scenario-templates" role="group" aria-label="Scenario templates">
+          <button class="template-button" data-template="monthlyBudget" type="button" aria-pressed="true">Monthly budget</button>
+          <button class="template-button" data-template="studyTime" type="button" aria-pressed="false">Study time</button>
+          <button class="template-button" data-template="eventPlanning" type="button" aria-pressed="false">Event planning</button>
+          <button class="template-button" data-template="custom" type="button" aria-pressed="false">Create my own</button>
+        </div>
+
+        <div class="scenario-editor">
+          <div class="scenario-fields">
+            <div class="scenario-field">
+              <label for="scenario-name">Scenario name</label>
+              <input id="scenario-name" type="text">
+            </div>
+            <div class="scenario-field">
+              <label for="scenario-resource-unit">Resource unit</label>
+              <input id="scenario-resource-unit" type="text">
+            </div>
+            <div class="scenario-field">
+              <label for="scenario-total-available">Total available</label>
+              <input id="scenario-total-available" type="number" min="0" step="any">
+            </div>
+            <div class="scenario-field">
+              <label for="scenario-goal">Goal</label>
+              <select id="scenario-goal">
+                <option value="save">Keep the most resource</option>
+                <option value="score">Get the highest score</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="scenario-detail">
+            <h2>Plans and items</h2>
+            <div id="scenario-items"></div>
+          </div>
+
+          <div class="scenario-detail">
+            <h2>Possible event</h2>
+            <div id="scenario-events"></div>
+          </div>
+
+          <div class="scenario-detail saved-scenarios-panel">
+            <h2 id="saved-scenarios-heading">My saved scenarios</h2>
+            <p id="saved-scenarios-message" class="saved-scenarios-message" aria-live="polite"></p>
+            <div id="saved-scenarios-list" class="saved-scenarios-list"></div>
+          </div>
+        </div>
+
+        <div class="scenario-navigation">
+          <button id="scenario-back-button" class="secondary-button" type="button">Back</button>
+          <div class="scenario-navigation-actions">
+            <button id="save-scenario-button" class="secondary-button" type="button">Save scenario</button>
+            <button id="scenario-next-button" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="decisions" class="page" aria-labelledby="decisions-heading" hidden>
+      <div class="page-content scenario-content">
+        <p class="welcome-eyebrow">STEP 2</p>
+        <h1 id="decisions-heading">Define your decisions</h1>
+        <p class="page-intro">Edit the items and values for each plan.</p>
+        <div class="scenario-detail">
+          <div class="scenario-table-wrap">
+            <table id="decisions-table" class="scenario-table decisions-table"></table>
+          </div>
+          <div class="decision-controls">
+            <button id="add-item-button" class="secondary-button" type="button">Add item</button>
+            <button id="add-plan-button" class="secondary-button" type="button">Add plan</button>
+            <button id="remove-plan-button" class="secondary-button" type="button">Remove last plan</button>
+          </div>
+        </div>
+        <div class="scenario-navigation">
+          <button id="decisions-back-button" class="secondary-button" type="button">Back</button>
+          <button id="decisions-next-button" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+    <section id="events" class="page" aria-labelledby="events-heading" hidden>
+      <div class="page-content scenario-content">
+        <p class="welcome-eyebrow">STEP 3</p>
+        <h1 id="events-heading">What if something unexpected happens?</h1>
+        <p class="page-intro">Only checked events affect results. Positive amounts are losses; negative amounts add resource.</p>
+        <div class="scenario-detail">
+          <div id="events-list" class="events-list"></div>
+          <button id="add-event-button" class="secondary-button" type="button">Add event</button>
+        </div>
+        <div class="scenario-navigation">
+          <button id="events-back-button" class="secondary-button" type="button">Back</button>
+          <button id="events-next-button" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="page" aria-labelledby="results-heading" hidden>
+      <div class="page-content scenario-content">
+        <p class="welcome-eyebrow">STEP 4</p>
+        <h1 id="results-heading">Compare outcomes</h1>
+        <p id="results-scenario-name" class="page-intro"></p>
+        <div id="results-best-plan" class="results-best-plan" role="status"></div>
+        <div class="scenario-detail">
+          <h2>Plan comparison</h2>
+          <div class="scenario-table-wrap">
+            <table id="results-table" class="scenario-table results-table"></table>
+          </div>
+          <h2 class="chart-heading">Outcome comparison</h2>
+          <div id="results-chart" class="results-chart" role="img"></div>
+        </div>
+        <div class="scenario-detail why-results">
+          <h2>Why this result?</h2>
+          <div id="results-explanations" class="results-explanations"></div>
+        </div>
+        <p id="results-message" class="saved-scenarios-message" aria-live="polite"></p>
+        <div class="scenario-navigation">
+          <button id="results-back-button" class="secondary-button" type="button">Back</button>
+          <div class="scenario-navigation-actions">
+            <button id="results-save-button" class="secondary-button" type="button">Save scenario</button>
+            <button id="results-start-again-button" type="button">Start again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="admin" class="page" aria-labelledby="admin-heading" hidden>
+      <div class="page-content scenario-content admin-content">
+        <p class="welcome-eyebrow">ADMIN</p>
+        <h1 id="admin-heading">Admin dashboard</h1>
+        <p class="page-intro">Review users, saved work, and your own content.</p>
+        <p id="admin-dashboard-error" class="saved-scenarios-message is-error" role="alert" aria-live="polite"></p>
+
+        <div class="admin-stats">
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">Total users</span>
+            <strong id="admin-total-users" class="admin-stat-value">0</strong>
+          </article>
+          <article class="admin-stat-card">
+            <span class="admin-stat-label">Users' saved scenarios</span>
+            <strong id="admin-total-scenarios" class="admin-stat-value">0</strong>
+          </article>
+        </div>
+
+        <section class="scenario-detail admin-section" aria-labelledby="admin-content-heading">
+          <div class="admin-section-heading">
+            <div>
+              <h2 id="admin-content-heading">My content (Admin)</h2>
+              <p>These scenarios are stored separately from users' accounts.</p>
+            </div>
+            <button id="admin-edit-content-button" type="button">Create / edit my scenarios</button>
+          </div>
+          <div id="admin-scenarios-list" class="saved-scenarios-list"></div>
+        </section>
+
+        <section class="scenario-detail admin-section" aria-labelledby="admin-users-heading">
+          <h2 id="admin-users-heading">Users</h2>
+          <div class="scenario-table-wrap">
+            <table class="scenario-table admin-users-table">
+              <thead>
+                <tr>
+                  <th scope="col">Username</th>
+                  <th scope="col">Login count</th>
+                  <th scope="col">Last login</th>
+                  <th scope="col">Scenario names</th>
+                  <th scope="col">Delete user</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="scenario-detail admin-section" aria-labelledby="admin-users-content-heading">
+          <h2 id="admin-users-content-heading">Users' content</h2>
+          <div id="admin-users-content" class="admin-users-content"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
